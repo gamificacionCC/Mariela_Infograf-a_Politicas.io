@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Educación Inclusiva: Políticas, Diversidad y Rol Docente</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F1EFE8;
+    --purple: #534AB7;
+    --purple-light: #EEEDFE;
+    --teal: #1D9E75;
+    --teal-light: #E1F5EE;
+    --coral: #D85A30;
+    --coral-light: #FAECE7;
+    --blue: #378ADD;
+    --blue-light: #E6F1FB;
+    --amber: #BA7517;
+    --amber-light: #FAEEDA;
+    --pink: #D4537E;
+    --pink-light: #FBEAF0;
+    --gray: #888780;
+    --gray-light: #F1EFE8;
+    --dark: #1a1814;
+    --text: #2C2C2A;
+    --text-muted: #5F5E5A;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(241,239,232,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 56px;
+  }
+  nav .logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1rem; color: var(--purple);
+    text-decoration: none;
+  }
+  nav ul {
+    list-style: none; display: flex; gap: 6px;
+  }
+  nav ul li a {
+    font-size: 12px; font-weight: 500;
+    color: var(--text-muted);
+    text-decoration: none;
+    padding: 5px 10px;
+    border-radius: 20px;
+    transition: all 0.2s;
+  }
+  nav ul li a:hover { background: white; color: var(--text); }
+
+  /* SCROLL TO TOP */
+  #scrollTop {
+    position: fixed; bottom: 24px; right: 24px; z-index: 200;
+    width: 44px; height: 44px;
+    background: var(--purple); color: white;
+    border: none; border-radius: 50%; cursor: pointer;
+    font-size: 20px; display: flex; align-items: center; justify-content: center;
+    opacity: 0; transform: translateY(10px);
+    transition: all 0.3s;
+    box-shadow: 0 4px 16px rgba(83,74,183,0.4);
+  }
+  #scrollTop.visible { opacity: 1; transform: translateY(0); }
+
+  /* SECTIONS */
+  section { padding: 5rem 2rem; max-width: 1100px; margin: 0 auto; }
+
+  .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* HERO */
+  #portada {
+    min-height: 100vh; display: flex; flex-direction: column; justify-content: center;
+    padding-top: 7rem; max-width: 100%; position: relative; overflow: hidden;
+  }
+  .hero-inner {
+    max-width: 1100px; margin: 0 auto; padding: 0 2rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center;
+  }
+  .hero-text .eyebrow {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--coral);
+    border: 1px solid var(--coral); border-radius: 20px;
+    display: inline-block; padding: 4px 12px; margin-bottom: 1.5rem;
+  }
+  .hero-text h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    line-height: 1.15; color: var(--dark); margin-bottom: 1rem;
+  }
+  .hero-text h1 em { font-style: italic; color: var(--purple); }
+  .hero-text .subtitle {
+    font-size: 1.05rem; color: var(--text-muted); margin-bottom: 2rem; max-width: 480px;
+  }
+  .authors-box {
+    background: white; border-radius: 16px; padding: 1.25rem 1.5rem;
+    border: 1px solid rgba(0,0,0,0.06);
+  }
+  .authors-box h3 {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.75rem;
+  }
+  .author-row {
+    display: flex; align-items: center; gap: 10px; padding: 6px 0;
+    border-bottom: 1px solid rgba(0,0,0,0.04);
+  }
+  .author-row:last-child { border-bottom: none; }
+  .author-avatar {
+    width: 32px; height: 32px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 600; color: white; flex-shrink: 0;
+  }
+  .author-name { font-size: 13px; font-weight: 500; }
+  .author-role { font-size: 11px; color: var(--text-muted); }
+
+  .hero-img {
+    border-radius: 24px; overflow: hidden;
+    position: relative; height: 480px;
+    box-shadow: 0 24px 64px rgba(0,0,0,0.12);
+  }
+  .hero-img img {
+    width: 100%; height: 100%; object-fit: cover;
+  }
+  .hero-img-overlay {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: linear-gradient(transparent, rgba(26,24,20,0.6));
+    padding: 2rem 1.5rem 1.5rem;
+    color: white; font-size: 12px;
+  }
+
+  /* SECTION TITLES */
+  .section-header { text-align: center; margin-bottom: 3rem; }
+  .section-badge {
+    display: inline-block; font-size: 11px; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 4px 12px; border-radius: 20px; margin-bottom: 1rem;
+  }
+  .section-header h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    line-height: 1.2; color: var(--dark);
+  }
+  .section-header p {
+    font-size: 1rem; color: var(--text-muted);
+    max-width: 560px; margin: 0.75rem auto 0;
+  }
+
+  /* CONCEPT CARDS */
+  #conceptos { max-width: 1100px; }
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.25rem;
+  }
+  .concept-card {
+    border-radius: 20px; overflow: hidden;
+    cursor: pointer; transition: transform 0.3s, box-shadow 0.3s;
+    position: relative;
+  }
+  .concept-card:hover { transform: translateY(-4px); box-shadow: 0 16px 48px rgba(0,0,0,0.12); }
+  .card-header {
+    padding: 1.5rem 1.5rem 1rem;
+    position: relative;
+  }
+  .card-header img {
+    width: 100%; height: 160px; object-fit: cover;
+    border-radius: 12px; margin-bottom: 1rem;
+  }
+  .card-tag {
+    font-size: 10px; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; padding: 3px 10px; border-radius: 20px;
+    display: inline-block; margin-bottom: 0.75rem;
+  }
+  .card-header h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.4rem; margin-bottom: 0.5rem;
+  }
+  .card-body { padding: 0 1.5rem 1.5rem; }
+  .card-body p { font-size: 13.5px; line-height: 1.65; margin-bottom: 0.75rem; }
+  .card-example {
+    border-radius: 10px; padding: 0.75rem 1rem;
+    font-size: 12.5px; line-height: 1.6;
+  }
+  .card-example strong { display: block; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 4px; }
+  .expand-btn {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 12px; font-weight: 600; cursor: pointer;
+    background: none; border: none; padding: 0.75rem 1.5rem;
+    width: 100%; text-align: left; border-top: 1px solid rgba(0,0,0,0.06);
+    transition: opacity 0.2s;
+  }
+  .expand-btn:hover { opacity: 0.7; }
+  .card-expanded { display: none; padding: 0 1.5rem 1.5rem; }
+  .card-expanded.open { display: block; }
+
+  /* TIMELINE */
+  #politicas { background: none; }
+  .timeline-container { overflow-x: auto; padding-bottom: 1rem; }
+  .timeline {
+    display: flex; gap: 0; min-width: 700px;
+    position: relative; padding: 4rem 2rem 2rem;
+  }
+  .timeline::before {
+    content: ''; position: absolute;
+    top: 5.5rem; left: 2rem; right: 2rem; height: 3px;
+    background: var(--blue); border-radius: 2px;
+  }
+  .timeline-item {
+    flex: 1; position: relative; padding-top: 1rem;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .timeline-dot {
+    position: absolute; top: -2.25rem; left: 50%;
+    transform: translateX(-50%);
+    width: 18px; height: 18px; border-radius: 50%;
+    background: var(--blue);
+    border: 3px solid var(--bg);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .timeline-item:hover .timeline-dot {
+    transform: translateX(-50%) scale(1.4);
+    box-shadow: 0 0 0 6px rgba(55,138,221,0.2);
+  }
+  .timeline-year {
+    position: absolute; top: -5rem; left: 50%; transform: translateX(-50%);
+    font-size: 13px; font-weight: 700; color: var(--blue);
+    white-space: nowrap;
+  }
+  .timeline-content {
+    background: white; border-radius: 14px; padding: 1rem;
+    margin: 0 6px;
+    border: 1px solid rgba(55,138,221,0.15);
+    transition: all 0.3s;
+  }
+  .timeline-item:hover .timeline-content {
+    border-color: var(--blue);
+    box-shadow: 0 8px 24px rgba(55,138,221,0.15);
+  }
+  .timeline-icon { font-size: 1.5rem; margin-bottom: 0.5rem; }
+  .timeline-content h4 { font-size: 12.5px; font-weight: 600; margin-bottom: 0.35rem; color: var(--blue); }
+  .timeline-content p { font-size: 11.5px; color: var(--text-muted); line-height: 1.5; }
+
+  /* ROL DOCENTE */
+  #rol { background: none; }
+  .rol-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+  .rol-img-wrap {
+    border-radius: 20px; overflow: hidden;
+    height: 380px; position: relative;
+  }
+  .rol-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+  .rol-img-caption {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: linear-gradient(transparent, rgba(212,83,126,0.8));
+    padding: 2rem 1.5rem 1.25rem; color: white;
+  }
+  .rol-img-caption h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.4rem;
+  }
+  .rol-petals { display: flex; flex-direction: column; gap: 0.75rem; }
+  .petal {
+    background: white; border-radius: 14px; padding: 1rem 1.25rem;
+    border: 1px solid rgba(212,83,126,0.15);
+    cursor: pointer; transition: all 0.25s;
+    display: flex; align-items: flex-start; gap: 12px;
+  }
+  .petal:hover { border-color: var(--pink); transform: translateX(4px); }
+  .petal.active { border-color: var(--pink); background: var(--pink-light); }
+  .petal-icon {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: var(--pink-light); display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; flex-shrink: 0; transition: background 0.2s;
+  }
+  .petal.active .petal-icon { background: var(--pink); }
+  .petal-title { font-size: 14px; font-weight: 600; color: var(--pink); margin-bottom: 2px; }
+  .petal-desc { font-size: 12.5px; color: var(--text-muted); display: none; line-height: 1.55; }
+  .petal.active .petal-desc { display: block; }
+
+  /* RETOS */
+  #retos { background: none; }
+  .accordion { display: flex; flex-direction: column; gap: 0.75rem; }
+  .accordion-item {
+    background: white; border-radius: 14px;
+    border: 1px solid rgba(186,117,23,0.15);
+    overflow: hidden; transition: all 0.2s;
+  }
+  .accordion-item:hover { border-color: rgba(186,117,23,0.4); }
+  .accordion-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 1.25rem; cursor: pointer;
+    gap: 12px;
+  }
+  .accordion-header-left { display: flex; align-items: center; gap: 12px; }
+  .accordion-num {
+    width: 32px; height: 32px; border-radius: 10px;
+    background: var(--amber-light); color: var(--amber);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700; flex-shrink: 0;
+  }
+  .accordion-item.open .accordion-num { background: var(--amber); color: white; }
+  .accordion-title { font-size: 14.5px; font-weight: 600; }
+  .accordion-arrow {
+    font-size: 18px; color: var(--amber); transition: transform 0.3s;
+    font-weight: 300;
+  }
+  .accordion-item.open .accordion-arrow { transform: rotate(45deg); }
+  .accordion-body {
+    display: none; padding: 0 1.25rem 1.25rem;
+    border-top: 1px solid rgba(186,117,23,0.1);
+  }
+  .accordion-item.open .accordion-body { display: block; }
+  .accordion-body p { font-size: 13.5px; color: var(--text-muted); margin: 1rem 0 0.75rem; line-height: 1.65; }
+  .strategy-tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--amber-light); color: var(--amber);
+    font-size: 12px; font-weight: 500; padding: 5px 12px; border-radius: 20px;
+  }
+
+  /* BIBLIOGRAFÍA */
+  #bibliografia { background: none; }
+  .biblio-list { display: flex; flex-direction: column; gap: 1rem; }
+  .biblio-item {
+    background: white; border-radius: 14px; padding: 1.25rem 1.5rem;
+    border-left: 4px solid var(--purple);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    transition: transform 0.2s;
+  }
+  .biblio-item:hover { transform: translateX(4px); }
+  .biblio-item .author { font-size: 12px; font-weight: 700; color: var(--purple); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px; }
+  .biblio-item .title { font-style: italic; color: var(--text); font-size: 14px; margin-bottom: 4px; }
+  .biblio-item .source { font-size: 12.5px; color: var(--text-muted); }
+
+  /* FOOTER */
+  footer {
+    text-align: center; padding: 3rem 2rem;
+    border-top: 1px solid rgba(0,0,0,0.06);
+    font-size: 12px; color: var(--text-muted);
+  }
+  footer a { color: var(--purple); text-decoration: none; }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .hero-inner { grid-template-columns: 1fr; }
+    .hero-img { height: 280px; }
+    .rol-layout { grid-template-columns: 1fr; }
+    nav ul { display: none; }
+  }
+
+  /* DIVIDER */
+  .section-divider {
+    max-width: 1100px; margin: 0 auto;
+    height: 1px; background: rgba(0,0,0,0.06);
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#portada" class="logo">Ed. Inclusiva</a>
+  <ul>
+    <li><a href="#conceptos">Conceptos</a></li>
+    <li><a href="#politicas">Políticas</a></li>
+    <li><a href="#rol">Rol Docente</a></li>
+    <li><a href="#retos">Retos</a></li>
+    <li><a href="#bibliografia">Bibliografía</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div id="portada" style="padding-top: 56px;">
+  <div class="hero-inner fade-in">
+    <div class="hero-text">
+      <span class="eyebrow">Recurso Educativo Digital · 2025</span>
+      <h1>Educación <em>Inclusiva</em>: Políticas, Diversidad y Rol Docente</h1>
+      <p class="subtitle">De la exclusión a la inclusión: un camino pedagógico hacia la equidad, el cuidado y la transformación social.</p>
+      
+      <div class="authors-box">
+        <h3>Autora</h3>
+        <div class="author-row" style="border-bottom: none;">
+          <div class="author-avatar" style="background: var(--purple); width: 44px; height: 44px; font-size: 15px;">ML</div>
+          <div>
+            <div class="author-name" style="font-size: 15px;">Mariela León Flórez</div>
+            <div class="author-role" style="margin-top: 3px;">Maestría en las TIC</div>
+            <div class="author-role">Universidad Iberoamericana</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-img">
+      <img 
+        src="https://images.unsplash.com/photo-1529390079861-591de354faf5?w=800&q=80" 
+        alt="Estudiantes de diversas etnias y capacidades aprendiendo juntos en un aula inclusiva"
+        onerror="this.src='https://images.unsplash.com/photo-1509062522246-3755977927d7?w=800&q=80'"
+      >
+      <div class="hero-img-overlay">
+        📸 Foto: Unsplash — Educación inclusiva
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- CONCEPTOS CLAVE -->
+<section id="conceptos">
+  <div class="section-header fade-in">
+    <span class="section-badge" style="background: var(--coral-light); color: var(--coral);">Saberes Cognitivos</span>
+    <h2>Conceptos Clave</h2>
+    <p>Haz clic en cada tarjeta para ampliar la definición y ver ejemplos en el contexto educativo colombiano.</p>
+  </div>
+
+  <div class="cards-grid">
+
+    <!-- Discriminación -->
+    <div class="concept-card fade-in" style="background: var(--coral-light);">
+      <div class="card-header">
+        <img src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?w=600&q=75" 
+             alt="Estudiante sintiéndose excluido en el aula" 
+             onerror="this.style.display='none'">
+        <span class="card-tag" style="background: var(--coral); color: white;">Exclusión activa</span>
+        <h3 style="color: var(--coral);">Discriminación</h3>
+      </div>
+      <div class="card-body">
+        <p>Trato diferenciado, restrictivo o excluyente hacia una persona o grupo basado en características como raza, género, discapacidad o condición social, que anula o menoscaba sus derechos fundamentales.</p>
+        <div class="card-example" style="background: rgba(216,90,48,0.1); color: #7a2800;">
+          <strong>📍 Ejemplo en Colombia</strong>
+          Estudiantes afrodescendientes que reciben menor atención pedagógica o son señalados negativamente por sus rasgos culturales en escuelas de contextos urbanos.
+        </div>
+      </div>
+      <button class="expand-btn" style="color: var(--coral);" onclick="toggleCard(this)">
+        <span>+ Ver más</span>
+      </button>
+      <div class="card-expanded">
+        <p style="font-size: 13px; color: var(--text-muted);">La discriminación en la escuela puede ser directa (rechazo explícito) o indirecta (normas aparentemente neutras que perjudican a ciertos grupos). El Decreto 2082 de 1996 y la Ley 1482 de 2011 en Colombia buscan sancionarla. El reto pedagógico es crear entornos donde cada diferencia sea reconocida como valor y no como déficit.</p>
+      </div>
+    </div>
+
+    <!-- Exclusión -->
+    <div class="concept-card fade-in" style="background: #fff1ec;">
+      <div class="card-header">
+        <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=600&q=75" 
+             alt="Niña sola fuera del grupo escolar"
+             onerror="this.style.display='none'">
+        <span class="card-tag" style="background: #b04020; color: white;">Barrera sistémica</span>
+        <h3 style="color: #b04020;">Exclusión</h3>
+      </div>
+      <div class="card-body">
+        <p>Proceso por el cual ciertos grupos son marginados de la participación plena en el sistema educativo, ya sea por condiciones socioeconómicas, discapacidad, origen étnico o ubicación geográfica.</p>
+        <div class="card-example" style="background: rgba(176,64,32,0.1); color: #6a2010;">
+          <strong>📍 Ejemplo en Colombia</strong>
+          Niñez en zonas rurales del Chocó o la Amazonía que no accede a educación secundaria por falta de infraestructura y docentes formados.
+        </div>
+      </div>
+      <button class="expand-btn" style="color: #b04020;" onclick="toggleCard(this)">
+        <span>+ Ver más</span>
+      </button>
+      <div class="card-expanded">
+        <p style="font-size: 13px; color: var(--text-muted);">La exclusión educativa perpetúa ciclos de pobreza e inequidad. Según la UNESCO (2020), más de 260 millones de niños y jóvenes en el mundo estaban fuera de la escuela antes de la pandemia. En Colombia, el Plan Decenal de Educación 2016-2026 identifica la exclusión como una prioridad a superar mediante políticas de permanencia escolar.</p>
+      </div>
+    </div>
+
+    <!-- Inclusión -->
+    <div class="concept-card fade-in" style="background: var(--purple-light);">
+      <div class="card-header">
+        <img src="https://images.unsplash.com/photo-1594608661623-aa0bd3a69d98?w=600&q=75" 
+             alt="Grupo diverso de estudiantes colaborando con alegría"
+             onerror="this.style.display='none'">
+        <span class="card-tag" style="background: var(--purple); color: white;">Derecho fundamental</span>
+        <h3 style="color: var(--purple);">Inclusión</h3>
+      </div>
+      <div class="card-body">
+        <p>Proceso de identificación y eliminación de barreras que garantiza la participación y el aprendizaje de todo el estudiantado, valorando la diversidad como un enriquecimiento y no como un problema a resolver.</p>
+        <div class="card-example" style="background: rgba(83,74,183,0.1); color: #3a3280;">
+          <strong>📍 Ejemplo en Colombia</strong>
+          El Decreto 1421 de 2017 obliga a las instituciones educativas a garantizar el acceso, permanencia y aprendizaje de estudiantes con discapacidad mediante ajustes razonables.
+        </div>
+      </div>
+      <button class="expand-btn" style="color: var(--purple);" onclick="toggleCard(this)">
+        <span>+ Ver más</span>
+      </button>
+      <div class="card-expanded">
+        <p style="font-size: 13px; color: var(--text-muted);">La educación inclusiva, según Skliar (2002), no se trata de integrar al diferente al sistema existente, sino de transformar el sistema para que responda a la diversidad. Implica diseño universal para el aprendizaje (DUA), currículos flexibles y evaluaciones diferenciadas.</p>
+      </div>
+    </div>
+
+    <!-- Ética del cuidado -->
+    <div class="concept-card fade-in" style="background: var(--teal-light);">
+      <div class="card-header">
+        <img src="https://images.unsplash.com/photo-1544717305-2782549b5136?w=600&q=75" 
+             alt="Docente acompañando con cuidado a una estudiante"
+             onerror="this.style.display='none'">
+        <span class="card-tag" style="background: var(--teal); color: white;">Enfoque filosófico</span>
+        <h3 style="color: var(--teal);">Ética del Cuidado</h3>
+      </div>
+      <div class="card-body">
+        <p>Marco ético que prioriza las relaciones de interdependencia, la responsabilidad hacia el otro y la atención a las necesidades concretas de cada persona. Desarrollado por Carol Gilligan y ampliado por Martha Nussbaum y Amartya Sen.</p>
+        <div class="card-example" style="background: rgba(29,158,117,0.1); color: #0a5a40;">
+          <strong>📍 Ejemplo en Colombia</strong>
+          Programas de bienestar socioemocional en colegios distritales de Bogotá donde las y los docentes acompañan trayectorias vitales, no solo académicas.
+        </div>
+      </div>
+      <button class="expand-btn" style="color: var(--teal);" onclick="toggleCard(this)">
+        <span>+ Ver más</span>
+      </button>
+      <div class="card-expanded">
+        <p style="font-size: 13px; color: var(--text-muted);">Nussbaum (2015) propone el «enfoque de las capacidades»: la educación debe desarrollar 10 capacidades humanas centrales (vida, salud, integridad, sentidos, emociones, razón práctica, afiliación, otras especies, juego y control del entorno). Colmenarejo (2016) articula este enfoque con la sostenibilidad y la justicia social.</p>
+      </div>
+    </div>
+
+    <!-- Segregación -->
+    <div class="concept-card fade-in" style="background: #f5f4f0;">
+      <div class="card-header">
+        <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=600&q=75" 
+             alt="Aulas separadas por condición social"
+             onerror="this.style.display='none'">
+        <span class="card-tag" style="background: var(--gray); color: white;">Separación institucional</span>
+        <h3 style="color: var(--gray);">Segregación</h3>
+      </div>
+      <div class="card-body">
+        <p>Separación deliberada o sistemática de grupos poblacionales en espacios educativos diferenciados según criterios de raza, clase social, discapacidad u otras condiciones, negando la convivencia en la diversidad.</p>
+        <div class="card-example" style="background: rgba(136,135,128,0.1); color: #3a3936;">
+          <strong>📍 Ejemplo en Colombia</strong>
+          Concentración de estudiantes en situación de pobreza extrema en colegios con menor dotación, mientras sectores privilegiados acceden a educación de mayor calidad.
+        </div>
+      </div>
+      <button class="expand-btn" style="color: var(--gray);" onclick="toggleCard(this)">
+        <span>+ Ver más</span>
+      </button>
+      <div class="card-expanded">
+        <p style="font-size: 13px; color: var(--text-muted);">La segregación escolar socioeconómica en Colombia es una de las más altas de América Latina, según el informe PISA 2018. Esto se traduce en brechas de aprendizaje que reproducen la desigualdad estructural del país.</p>
+      </div>
+    </div>
+
+    <!-- Autoritarismo -->
+    <div class="concept-card fade-in" style="background: var(--amber-light);">
+      <div class="card-header">
+        <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=600&q=75" 
+             alt="Ambiente escolar rígido y jerárquico"
+             onerror="this.style.display='none'">
+        <span class="card-tag" style="background: var(--amber); color: white;">Poder y control</span>
+        <h3 style="color: var(--amber);">Autoritarismo Educativo</h3>
+      </div>
+      <div class="card-body">
+        <p>Ejercicio unilateral y coercitivo del poder en el aula que silencia voces, inhibe la participación y refuerza jerarquías que perpetúan la exclusión, eliminando la agencia del estudiante en su propio proceso formativo.</p>
+        <div class="card-example" style="background: rgba(186,117,23,0.1); color: #5a3800;">
+          <strong>📍 Ejemplo en Colombia</strong>
+          Prácticas de disciplina punitiva o uniformidad forzada que sancionan expresiones culturales de comunidades indígenas o afrocolombianas.
+        </div>
+      </div>
+      <button class="expand-btn" style="color: var(--amber);" onclick="toggleCard(this)">
+        <span>+ Ver más</span>
+      </button>
+      <div class="card-expanded">
+        <p style="font-size: 13px; color: var(--text-muted);">Skliar (2002) advierte contra las pedagogías que buscan «reformar» al diferente para normalizarlo. El autoritarismo pedagógico opera desde la idea de que hay un modelo único de estudiante ideal, negando la riqueza de la diversidad.</p>
+      </div>
+    </div>
+
+    <!-- Racismo -->
+    <div class="concept-card fade-in" style="background: #fff0f0;">
+      <div class="card-header">
+        <img src="https://images.unsplash.com/photo-1547234935-80c7145ec969?w=600&q=75" 
+             alt="Diversidad étnica y cultural en el aula"
+             onerror="this.style.display='none'">
+        <span class="card-tag" style="background: #c43c3c; color: white;">Discriminación étnica</span>
+        <h3 style="color: #c43c3c;">Racismo en la Escuela</h3>
+      </div>
+      <div class="card-body">
+        <p>Sistema de creencias, prácticas e instituciones que establece jerarquías entre grupos humanos según su origen étnico o racial, reproduciendo desigualdades dentro y fuera del aula.</p>
+        <div class="card-example" style="background: rgba(196,60,60,0.1); color: #6a1a1a;">
+          <strong>📍 Ejemplo en Colombia</strong>
+          Invisibilización de la historia y los saberes afrocolombianos e indígenas en los currículos oficiales y en los materiales educativos de uso nacional.
+        </div>
+      </div>
+      <button class="expand-btn" style="color: #c43c3c;" onclick="toggleCard(this)">
+        <span>+ Ver más</span>
+      </button>
+      <div class="card-expanded">
+        <p style="font-size: 13px; color: var(--text-muted);">La Cátedra de Estudios Afrocolombianos (Ley 70 de 1993, Decreto 1122 de 1998) busca contrarrestar el racismo estructural en la educación colombiana, aunque su implementación sigue siendo desigual. La educación antirracista exige revisión crítica de materiales, lenguajes y relaciones en el aula.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- POLÍTICAS PÚBLICAS -->
+<section id="politicas" style="max-width: 100%; padding: 5rem 0;">
+  <div style="max-width: 1100px; margin: 0 auto; padding: 0 2rem;">
+    <div class="section-header fade-in">
+      <span class="section-badge" style="background: var(--blue-light); color: var(--blue);">Recorrido histórico</span>
+      <h2>Políticas Públicas e Inclusión</h2>
+      <p>Hitos internacionales y colombianos que han trazado el camino hacia la educación para todas y todos.</p>
+    </div>
+  </div>
+  <div class="timeline-container" style="padding: 0 2rem;">
+    <div class="timeline">
+
+      <div class="timeline-item fade-in">
+        <div class="timeline-year">1994</div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-icon">🌐</div>
+          <h4>Declaración de Salamanca</h4>
+          <p>UNESCO impulsa la educación integradora para personas con necesidades educativas especiales en 92 países.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item fade-in">
+        <div class="timeline-year">1994</div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-icon">🇨🇴</div>
+          <h4>Ley 115 de 1994</h4>
+          <p>Ley General de Educación de Colombia. Establece la integración de personas con discapacidad al sistema regular.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item fade-in">
+        <div class="timeline-year">2006</div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-icon">🏛️</div>
+          <h4>Convención ONU Discapacidad</h4>
+          <p>Artículo 24 reconoce el derecho a la educación inclusiva sin discriminación y con igualdad de oportunidades.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item fade-in">
+        <div class="timeline-year">2015</div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-icon">🎯</div>
+          <h4>ODS 4 — Agenda 2030</h4>
+          <p>ONU: "Garantizar una educación inclusiva y equitativa de calidad y promover oportunidades de aprendizaje permanente."</p>
+        </div>
+      </div>
+
+      <div class="timeline-item fade-in">
+        <div class="timeline-year">2017</div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-icon">🇨🇴</div>
+          <h4>Decreto 1421</h4>
+          <p>Colombia reglamenta la atención educativa a población con discapacidad en el marco de la educación inclusiva.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item fade-in">
+        <div class="timeline-year">2021</div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-icon">📋</div>
+          <h4>Plan Sectorial 2022–2026</h4>
+          <p>MEN Colombia: "Colombia Potencia Mundial de la Vida". Educación inclusiva como eje transversal de la política educativa.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ROL DEL DOCENTE -->
+<section id="rol">
+  <div class="section-header fade-in">
+    <span class="section-badge" style="background: var(--pink-light); color: var(--pink);">Agente transformador</span>
+    <h2>Rol del Docente Inclusivo</h2>
+    <p>El o la docente no solo enseña contenidos: construye entornos donde cada estudiante puede existir plenamente.</p>
+  </div>
+
+  <div class="rol-layout fade-in">
+    <div class="rol-img-wrap">
+      <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=700&q=80" 
+           alt="Docente interactuando activamente con estudiantes de diversas capacidades en el aula"
+           onerror="this.src='https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=700&q=80'">
+      <div class="rol-img-caption">
+        <h3>El Docente Inclusivo</h3>
+        <p style="font-size: 13px; opacity: 0.9; margin-top: 4px;">Seis dimensiones para transformar el aula</p>
+      </div>
+    </div>
+
+    <div class="rol-petals">
+      <div class="petal active" onclick="togglePetal(this)">
+        <div class="petal-icon">🤝</div>
+        <div>
+          <div class="petal-title">Mediador/a</div>
+          <div class="petal-desc">Facilita el diálogo entre saberes, culturas y capacidades diversas. Transforma conflictos en oportunidades de aprendizaje colectivo y reconoce los distintos estilos de aprendizaje presentes en el aula.</div>
+        </div>
+      </div>
+      <div class="petal" onclick="togglePetal(this)">
+        <div class="petal-icon">⚖️</div>
+        <div>
+          <div class="petal-title">Garante de derechos</div>
+          <div class="petal-desc">Conoce y aplica el marco normativo de la educación inclusiva (Decreto 1421, Convención ONU) para asegurar que ningún estudiante sea discriminado o excluido de los procesos de aprendizaje.</div>
+        </div>
+      </div>
+      <div class="petal" onclick="togglePetal(this)">
+        <div class="petal-icon">🏗️</div>
+        <div>
+          <div class="petal-title">Diseñador/a de ambientes</div>
+          <div class="petal-desc">Crea espacios físicos y simbólicos accesibles, seguros y estimulantes. Aplica el Diseño Universal para el Aprendizaje (DUA) para que cada persona encuentre múltiples vías de acceso al conocimiento.</div>
+        </div>
+      </div>
+      <div class="petal" onclick="togglePetal(this)">
+        <div class="petal-icon">🔬</div>
+        <div>
+          <div class="petal-title">Investigador/a reflexivo/a</div>
+          <div class="petal-desc">Analiza críticamente sus propias prácticas, identifica barreras invisibles y se actualiza permanentemente en enfoques pedagógicos que respondan a la diversidad del estudiantado.</div>
+        </div>
+      </div>
+      <div class="petal" onclick="togglePetal(this)">
+        <div class="petal-icon">🚀</div>
+        <div>
+          <div class="petal-title">Agente de cambio</div>
+          <div class="petal-desc">Trabaja para transformar las estructuras institucionales excluyentes, incide en las políticas escolares y construye comunidades educativas más justas, junto con familias y directivas.</div>
+        </div>
+      </div>
+      <div class="petal" onclick="togglePetal(this)">
+        <div class="petal-icon">💚</div>
+        <div>
+          <div class="petal-title">Promotor/a de la ética del cuidado</div>
+          <div class="petal-desc">Establece vínculos de confianza y acompañamiento con cada estudiante como sujeto único. Desde Nussbaum, desarrolla las capacidades humanas centrales, priorizando el bienestar emocional como base del aprendizaje.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- RETOS Y DESAFÍOS -->
+<section id="retos">
+  <div class="section-header fade-in">
+    <span class="section-badge" style="background: var(--amber-light); color: var(--amber);">Para reflexionar</span>
+    <h2>Retos y Desafíos del Proceso</h2>
+    <p>Cada reto es también una oportunidad para fortalecer la práctica docente y la justicia educativa.</p>
+  </div>
+
+  <div class="accordion fade-in">
+
+    <div class="accordion-item open">
+      <div class="accordion-header" onclick="toggleAccordion(this.parentElement)">
+        <div class="accordion-header-left">
+          <div class="accordion-num">01</div>
+          <div class="accordion-title">Formación docente insuficiente en diversidad</div>
+        </div>
+        <span class="accordion-arrow">+</span>
+      </div>
+      <div class="accordion-body">
+        <p>Muchos programas de formación inicial docente en Colombia no incluyen contenidos sólidos sobre educación inclusiva, diversidad funcional, etnoeducación o pedagogía diferenciada, dejando a las y los docentes sin herramientas para atender aulas heterogéneas.</p>
+        <span class="strategy-tag">✨ Estrategia: Formación en servicio con enfoque DUA y comunidades de práctica docente</span>
+      </div>
+    </div>
+
+    <div class="accordion-item">
+      <div class="accordion-header" onclick="toggleAccordion(this.parentElement)">
+        <div class="accordion-header-left">
+          <div class="accordion-num">02</div>
+          <div class="accordion-title">Barreras actitudinales y culturales</div>
+        </div>
+        <span class="accordion-arrow">+</span>
+      </div>
+      <div class="accordion-body">
+        <p>Las creencias implícitas sobre la «normalidad» y la capacidad de aprendizaje de ciertos grupos generan expectativas bajas y prácticas excluyentes, incluso entre docentes bien intencionados. El racismo, el clasismo y el capacitismo operan de forma sutil en el aula.</p>
+        <span class="strategy-tag">✨ Estrategia: Talleres de deconstrucción de prejuicios y revisión crítica de materiales</span>
+      </div>
+    </div>
+
+    <div class="accordion-item">
+      <div class="accordion-header" onclick="toggleAccordion(this.parentElement)">
+        <div class="accordion-header-left">
+          <div class="accordion-num">03</div>
+          <div class="accordion-title">Recursos y apoyos institucionales limitados</div>
+        </div>
+        <span class="accordion-arrow">+</span>
+      </div>
+      <div class="accordion-body">
+        <p>La falta de profesionales de apoyo (psicólogos, intérpretes de lengua de señas, terapeutas), materiales accesibles y tecnologías adaptativas hace que la inclusión recaiga exclusivamente sobre el docente de aula, generando desgaste y resultados insuficientes.</p>
+        <span class="strategy-tag">✨ Estrategia: Gestión de alianzas interinstitucionales y uso de TIC accesibles</span>
+      </div>
+    </div>
+
+    <div class="accordion-item">
+      <div class="accordion-header" onclick="toggleAccordion(this.parentElement)">
+        <div class="accordion-header-left">
+          <div class="accordion-num">04</div>
+          <div class="accordion-title">Currículos poco flexibles</div>
+        </div>
+        <span class="accordion-arrow">+</span>
+      </div>
+      <div class="accordion-body">
+        <p>Los planes de estudio estandarizados, orientados a resultados homogéneos y pruebas nacionales, dificultan la personalización del aprendizaje y excluyen formas de conocimiento no occidentales o no académicas.</p>
+        <span class="strategy-tag">✨ Estrategia: Diseño curricular flexible con enfoque intercultural y DUA</span>
+      </div>
+    </div>
+
+    <div class="accordion-item">
+      <div class="accordion-header" onclick="toggleAccordion(this.parentElement)">
+        <div class="accordion-header-left">
+          <div class="accordion-num">05</div>
+          <div class="accordion-title">Evaluación no diferenciada</div>
+        </div>
+        <span class="accordion-arrow">+</span>
+      </div>
+      <div class="accordion-body">
+        <p>Aplicar los mismos criterios e instrumentos evaluativos a todo el estudiantado desconoce los diferentes ritmos, estilos y puntos de partida de cada persona, generando exclusión disfrazada de objetividad.</p>
+        <span class="strategy-tag">✨ Estrategia: Evaluación auténtica, portafolios y rúbricas diferenciadas por capacidades</span>
+      </div>
+    </div>
+
+    <div class="accordion-item">
+      <div class="accordion-header" onclick="toggleAccordion(this.parentElement)">
+        <div class="accordion-header-left">
+          <div class="accordion-num">06</div>
+          <div class="accordion-title">Familias con resistencia a la inclusión</div>
+        </div>
+        <span class="accordion-arrow">+</span>
+      </div>
+      <div class="accordion-body">
+        <p>Algunas familias de estudiantes sin discapacidad temen que la inclusión reduzca la calidad educativa de sus hijos. Otras, de estudiantes con discapacidad, han vivido tantas exclusiones que desconfían del sistema. Ambas resistencias requieren acompañamiento y diálogo.</p>
+        <span class="strategy-tag">✨ Estrategia: Escuelas de familias con enfoque de derechos y testimonios de experiencias exitosas</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- BIBLIOGRAFÍA -->
+<section id="bibliografia">
+  <div class="section-header fade-in">
+    <span class="section-badge" style="background: var(--purple-light); color: var(--purple);">Referencias académicas</span>
+    <h2>Bibliografía en Formato APA</h2>
+    <p>Fuentes consultadas para la construcción de este recurso educativo digital.</p>
+  </div>
+
+  <div class="biblio-list fade-in">
+    <div class="biblio-item">
+      <div class="author">Guichot Reina, V. (2015)</div>
+      <div class="title">El «enfoque de las capacidades» de Martha Nussbaum y sus consecuencias educativas: Hacia una pedagogía socrática y pluralista.</div>
+      <div class="source">Teoría de la Educación. Revista Interuniversitaria, 27(2), 45-70. <a href="https://doi.org/10.14201/teoredu2015272" target="_blank" rel="noopener">https://doi.org/10.14201/teoredu2015272</a> (Capítulos 1-3, pp. 45-58)</div>
+    </div>
+    <div class="biblio-item">
+      <div class="author">Skliar, C. (2002)</div>
+      <div class="title">¡Ay! ¿por qué nos reformaremos tanto? Notas para una pedagogía (improbable) de la diferencia.</div>
+      <div class="source">En Gentili, P. & Frigerio, G. (Comps.), Educar en tiempos de incertidumbre. Miño y Dávila. (pp. 1-20)</div>
+    </div>
+    <div class="biblio-item">
+      <div class="author">Colmenarejo, R. (2016)</div>
+      <div class="title">Enfoque de capacidades y sostenibilidad. Aportaciones de Amartya Sen y Martha Nussbaum.</div>
+      <div class="source">Ideas y Valores, 65(160), 121-149. <a href="https://doi.org/10.15446/ideasyvalores.v65n160.44227" target="_blank" rel="noopener">https://doi.org/10.15446/ideasyvalores.v65n160.44227</a></div>
+    </div>
+    <div class="biblio-item">
+      <div class="author">Ministerio de Educación Nacional de Colombia (2017)</div>
+      <div class="title">Decreto 1421 de 2017: Reglamentación en el marco de la educación inclusiva para población con discapacidad.</div>
+      <div class="source">Diario Oficial. <a href="https://www.mineducacion.gov.co/portal/normativa/Decretos/381928:Decreto-1421-de-agosto-29-de-2017" target="_blank" rel="noopener">www.mineducacion.gov.co</a></div>
+    </div>
+    <div class="biblio-item">
+      <div class="author">UNESCO (1994)</div>
+      <div class="title">Declaración de Salamanca y Marco de Acción para las Necesidades Educativas Especiales.</div>
+      <div class="source">UNESCO. <a href="https://unesdoc.unesco.org/ark:/48223/pf0000098427_spa" target="_blank" rel="noopener">https://unesdoc.unesco.org/ark:/48223/pf0000098427_spa</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Recurso Educativo Digital · <strong>Educación Inclusiva: Políticas, Diversidad y Rol Docente</strong></p>
+  <p style="margin-top: 6px;">Imágenes: <a href="https://unsplash.com" target="_blank">Unsplash</a> (licencia libre de derechos) · Tipografía: DM Serif Display + DM Sans vía <a href="https://fonts.google.com" target="_blank">Google Fonts</a></p>
+  <p style="margin-top: 6px; font-size: 11px;">Elaborado en cumplimiento del Resultado de Aprendizaje: Establecer estrategias para el reconocimiento contextualizado de prácticas de exclusión, autoritarismo, segregación y racismo.</p>
+</footer>
+
+<!-- SCROLL TOP BUTTON -->
+<button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Volver arriba">↑</button>
+
+<script>
+// Scroll to top button
+window.addEventListener('scroll', () => {
+  const btn = document.getElementById('scrollTop');
+  if (window.scrollY > 400) btn.classList.add('visible');
+  else btn.classList.remove('visible');
+});
+
+// Fade in on scroll
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// Concept card expand
+function toggleCard(btn) {
+  const expanded = btn.nextElementSibling;
+  const isOpen = expanded.classList.contains('open');
+  expanded.classList.toggle('open');
+  btn.querySelector('span').textContent = isOpen ? '+ Ver más' : '— Ver menos';
+}
+
+// Petal toggle
+function togglePetal(el) {
+  document.querySelectorAll('.petal').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+}
+
+// Accordion
+function toggleAccordion(item) {
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.accordion-item').forEach(i => i.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+
+// Smooth scroll for nav links
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+</script>
+
+
+</body>
+</html>
